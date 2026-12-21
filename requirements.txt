@@ -1,0 +1,7 @@
+cryptography>=42.0.0,<47
+argon2-cffi>=23.1.0,<26
+pytest>=8.0.0,<10
+# Optional production WSGI server:
+gunicorn>=22.0.0,<24; platform_system != "Windows"
+
+qrcode>=8.2,<9
