@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/secureshield-banner.png" alt="SecureShield — cryptographic security research, private messaging, encrypted files, MFA and device verification" width="100%">
+<img src="./secureshield-banner.png" alt="SecureShield — cryptographic security research, private messaging, encrypted files, MFA and device verification" width="100%">
 
 # SecureShield-ChaCha20-E2EE
 
@@ -33,10 +33,10 @@ In the upgraded workflow, the sender encrypts content before upload, the server 
 ## Animated workflow
 
 <div align="center">
-<img src="docs/assets/e2ee-workflow.gif" alt="Animated six-step workflow showing authentication, fingerprint verification, browser encryption, ciphertext storage, recipient decryption and device revocation" width="100%">
+<img src="./e2ee-workflow.gif" alt="Animated six-step workflow showing authentication, fingerprint verification, browser encryption, ciphertext storage, recipient decryption and device revocation" width="100%">
 </div>
 
-*Conceptual animation of the implemented architecture; not a live recording or proof of production security. [View a static frame](docs/assets/e2ee-workflow-preview.png).*
+*Conceptual animation of the implemented architecture; not a live recording or proof of production security. [View a static frame](./e2ee-workflow-preview.png).*
 
 ### What happens to a message?
 
@@ -231,6 +231,8 @@ These are illustrative local observations, not network or application throughput
 
 ## Project structure
 
+Expected repository layout after uploading the application source and the three README visual files:
+
 ```text
 SecureShield-ChaCha20-E2EE/
 ├── run.py                         # Local WSGI entry point
@@ -249,8 +251,9 @@ SecureShield-ChaCha20-E2EE/
 │   ├── test_api.py
 │   ├── test_e2ee.py
 │   └── webcrypto_e2ee_test.mjs
-├── docs/
-│   └── assets/                    # README banner and animated workflow
+├── secureshield-banner.png        # README banner
+├── e2ee-workflow.gif              # Animated encryption workflow
+├── e2ee-workflow-preview.png      # Static workflow preview
 ├── .env.example
 ├── .gitignore
 ├── SECURITY.md
@@ -292,7 +295,7 @@ SecureShield is intended for controlled research and learning. I explicitly ackn
 | Prototype session, MFA and envelope checks have remaining hardening needs | Per-session MFA assurance, replay prevention and atomic validation |
 | No independent security audit or production assessment | Review, penetration testing, deployment hardening and expanded test coverage |
 
-See [SECURITY.md](SECURITY.md) for the supplied security status. Keep legacy server-decrypted routes disabled. Do not expose the loopback development server to the public internet. Before committing, exclude `.env`, `instance/` data, master keys, SQLite databases, logs, MFA secrets and other credentials. Do not commit screenshots containing provisioning QR codes.
+See the project source's `SECURITY.md` for the supplied security status. Keep legacy server-decrypted routes disabled. Do not expose the loopback development server to the public internet. Before committing, exclude `.env`, `instance/` data, master keys, SQLite databases, logs, MFA secrets and other credentials. Do not commit screenshots containing provisioning QR codes.
 
 ## Skills demonstrated
 
